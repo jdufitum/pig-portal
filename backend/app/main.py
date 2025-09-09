@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
+from prometheus_fastapi_instrumentator import Instrumentator
 from .core.logging import configure_logging
 from .api.errors import register_error_handlers
 import os
@@ -38,6 +39,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Prometheus metrics
+Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+
 @app.get('/api/healthz')
 async def healthz():
     return {"status": "ok"}
@@ -52,6 +56,8 @@ from .api.v1.weights import router as weights_router
 from .api.v1.tasks import router as tasks_router
 from .api.v1.reports import router as reports_router
 from .api.v1.settings import router as settings_router
+import utils.transport
+import utils.session
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(pigs_router, prefix="/api/v1")
 app.include_router(breeding_router, prefix="/api/v1")
