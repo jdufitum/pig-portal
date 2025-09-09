@@ -1,0 +1,6 @@
+node_modules/
+playwright-report/
+playwright/.cache/
+**/.pytest_cache/
+**/__pycache__/
+config.bat
