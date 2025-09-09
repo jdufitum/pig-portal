@@ -6,6 +6,8 @@ from app.api.pigs import router as pigs_router
 from app.api.health import router as health_router
 from app.api.settings import router as settings_router
 
+import utils.transport
+import utils.session
 app = FastAPI(title="Pig Farm API")
 app.include_router(pigs_router)
 app.include_router(health_router)
